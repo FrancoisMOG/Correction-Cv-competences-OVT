@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compétences : Opérateur en Vidéoprotection</title>
+    <style>
+        /* 
+         * DESIGN SYSTEM & VARIABLES
+         * Optimisé pour le remplissage "Full Page" sur contenu dense
+         */
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --bg-light: #f0f2f5;
+            --white: #ffffff;
+            --text-main: #333333;
+            --border-color: #d1d5db;
+        }
+
+        /* RESET & BASE STYLES */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-size: 12px; /* Taille équilibrée pour le volume de texte */
+            line-height: 1.4; /* Interligne optimisé */
+            color: var(--text-main);
+            background-color: var(--bg-light);
+            padding: 20px;
+        }
+
+        /* BOUTON D'EXPORT */
+        .print-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.4);
+            transition: transform 0.2s;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .print-btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        /* LAYOUT CONTAINER (A4 Simulation) */
+        .page-container {
+            width: 210mm;
+            min-height: 297mm; 
+            margin: 0 auto;
+            background: var(--white);
+            /* Marges internes pour occuper toute la largeur */
+            padding: 10mm 12mm; 
+            box-shadow: 0 0 20px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER */
+        header {
+            margin-bottom: 12px;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 8px;
+        }
+
+        h1 {
+            font-size: 17px;
+            color: var(--primary-color);
+            font-weight: 800;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .subtitle {
+            font-size: 11px;
+            color: #666;
+            font-style: italic;
+        }
+
+        /* SECTIONS */
+        section {
+            margin-bottom: 10px; /* Espacement optimisé */
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            overflow: hidden;
+            background: #fff;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        /* SECTION HEADER */
+        .section-header {
+            display: flex;
+            align-items: center;
+            background-color: #f8f9fa;
+            padding: 5px 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .step-number {
+            background-color: var(--primary-color);
+            color: var(--white);
+            font-weight: bold;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+
+        h2 {
+            font-size: 12px;
+            color: var(--primary-color);
+            font-weight: 700;
+            text-transform: uppercase;
+            line-height: 1.3;
+        }
+
+        /* OBJECTIVE BOX */
+        .objective {
+            background-color: #ebf5fb;
+            border-left: 4px solid var(--accent-color);
+            padding: 6px 10px;
+            margin: 6px 10px;
+            border-radius: 2px;
+            font-size: 11px;
+            line-height: 1.4;
+        }
+
+        .objective strong {
+            color: var(--accent-color);
+            display: inline;
+            margin-right: 4px;
+            text-transform: uppercase;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        /* CONTENT LIST */
+        .content-list {
+            list-style: none;
+            padding: 0 10px 10px 10px;
+        }
+
+        .content-list li {
+            position: relative;
+            padding-left: 18px;
+            margin-bottom: 4px;
+            color: #444;
+            text-align: justify; /* Justifié pour remplir les lignes */
+        }
+
+        /* Mise en gras des débuts de phrases pour la structure */
+        .content-list li strong {
+            color: #2c3e50;
+            font-weight: 700;
+        }
+
+        .content-list li::before {
+            content: "•";
+            color: var(--accent-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-size: 14px;
+            line-height: 1.3;
+        }
+
+        /* PRINT OPTIMIZATION */
+        @media print {
+            body {
+                background-color: white;
+                padding: 0;
+                margin: 0;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .print-btn {
+                display: none !important;
+            }
+
+            .page-container {
+                width: 100%;
+                max-width: 100%;
+                box-shadow: none;
+                margin: 0;
+                border: none;
+                padding: 6mm 8mm; /* Marges d'impression finales optimisées */
+            }
+
+            @page {
+                size: A4;
+                margin: 0mm;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Bouton d'action flottant -->
+    <button class="print-btn" onclick="window.print()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+        Télécharger en PDF
+    </button>
+
+    <div class="page-container">
+        <header>
+            <h1>Compétences : Opérateur en Vidéoprotection</h1>
+            <div class="subtitle">Référentiel TP OVT (RNCP 37879) - Synthèse technique et comportementale</div>
+        </header>
+
+        <main>
+            <!-- Section 1: Compétences professionnelles -->
+            <section>
+                <div class="section-header">
+                    <span class="step-number">1</span>
+                    <h2>10 Compétences professionnelles attendues</h2>
+                </div>
+                <div class="objective">
+                    <strong>Objectif :</strong>
+                    Maîtrise technique des opérations de télésurveillance, de l'analyse d'images à la gestion de crise.
+                </div>
+                <ul class="content-list">
+                    <li><strong>Assurer la sécurisation</strong> des personnes, des lieux et des biens via des moyens de vidéoprotection (procédures, levée de doute, décision adaptée).</li>
+                    <li><strong>Veiller au bon fonctionnement</strong> des installations (caméras, enregistreurs, logiciels, alarmes) et signaler ou traiter les dysfonctionnements.</li>
+                    <li><strong>Analyser et exploiter</strong> les images et/ou alarmes : détecter une anomalie, qualifier la situation et prioriser les actions.</li>
+                    <li><strong>Réceptionner et traiter</strong> l’information en centre de télésurveillance (appels, messages, consignes) de façon structurée et traçable.</li>
+                    <li><strong>Déclencher et réguler</strong> l’intervention des personnes habilitées (agents mobiles) ou des services compétents (forces de l’ordre, secours).</li>
+                    <li><strong>S’assurer du retour à la normale</strong> : suivi de fin d’incident, contrôles et mise à jour des informations sur les systèmes.</li>
+                    <li><strong>Rendre compte</strong> à la hiérarchie et aux clients : rédaction de comptes rendus, transmissions orales claires et précises.</li>
+                    <li><strong>Appliquer strictement</strong> le cadre légal (code de la sécurité intérieure, réglementation vidéoprotection) et les procédures.</li>
+                    <li><strong>Utiliser avec aisance</strong> les outils technologiques : mur d’images, VMS, logiciels de gestion des accès, géolocalisation, etc.</li>
+                    <li><strong>Contribuer à la qualité de service</strong> : écoute, conseil de premier niveau, posture professionnelle et confidentialité.</li>
+                </ul>
+            </section>
+
+            <!-- Section 2: Qualités comportementales -->
+            <section>
+                <div class="section-header">
+                    <span class="step-number">2</span>
+                    <h2>6 Qualités / Soft Skills recherchées</h2>
+                </div>
+                <div class="objective">
+                    <strong>Objectif :</strong>
+                    Comportements professionnels axés sur la vigilance, la réactivité et l'éthique.
+                </div>
+                <ul class="content-list">
+                    <li><strong>Vigilance et concentration :</strong> Capacité à rester attentif longtemps, surveiller plusieurs écrans et repérer les détails anormaux.</li>
+                    <li><strong>Réactivité et sang-froid :</strong> Garder son calme, décider vite et correctement en situation d’urgence ou de stress.</li>
+                    <li><strong>Rigueur et sens des procédures :</strong> Respect strict des consignes, traçabilité, fiabilité dans l’application des protocoles.</li>
+                    <li><strong>Capacité d’analyse :</strong> Savoir qualifier une situation, discerner l’essentiel de l’accessoire, hiérarchiser les priorités.</li>
+                    <li><strong>Aisance en communication :</strong> S’exprimer clairement à l’oral comme à l’écrit, adapter son langage et faciliter la coordination.</li>
+                    <li><strong>Discrétion et éthique professionnelle :</strong> Respect de la confidentialité, intégrité, respect des personnes et des données traitées.</li>
+                </ul>
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>
